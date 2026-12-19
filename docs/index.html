@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harris County, TX foreclosure list, January 5, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0B1220;--ink2:#4A5568;--ink3:#8A94A6;--line:#E6E8EC;--bg:#F7F7F5;--card:#fff;--blue:#1D5FD8;--blue2:#D9E5FB;--mf:#1D5FD8;--com:#0F8A6A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .eyebrow{font:600 12px Geist;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  h1{font:800 clamp(28px,4.4vw,44px)/1.05 "Inter Tight",sans-serif;margin:6px 0 8px;letter-spacing:-.02em}
+  .sub{color:var(--ink2);margin:0}
+  .stamp{font-size:13px;color:var(--ink3);text-align:right}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .tile .k{font-size:13px;color:var(--ink2)}
+  .tile .v{font:800 32px/1.1 "Inter Tight";margin-top:6px;font-variant-numeric:tabular-nums}
+  .tile .n{font-size:12px;color:var(--ink3);margin-top:4px}
+  .tile.hero{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tile.hero .k,.tile.hero .n{color:#B8C2D6}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .panel h2{font:800 18px "Inter Tight";margin:0 0 12px}
+  .bars{display:grid;gap:10px}
+  .bar{display:grid;grid-template-columns:170px 1fr 120px;align-items:center;gap:12px;font-size:14px}
+  .track{height:14px;background:#F0F2F5;border-radius:4px;position:relative}
+  .fill{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--blue)}
+  .bar .amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px Geist;cursor:pointer;color:var(--ink2)}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:14px Geist}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font:600 12px Geist;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:hover td{background:#FAFBFC}
+  td.nw{white-space:nowrap}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-flex;align-items:center;gap:6px;font:500 12px Geist;padding:3px 9px;border-radius:999px;background:#EEF3FD;color:#1D4FB0;white-space:nowrap}
+  .tag.com{background:#E7F5F0;color:#0B6B52}
+  .tag:before{content:"";width:7px;height:7px;border-radius:2px;background:currentColor}
+  .muted{color:var(--ink3);font-size:12px}
+  a{color:var(--blue)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .step b{font:800 15px "Inter Tight";display:block;margin-bottom:4px}
+  code{background:#F0F2F5;border-radius:6px;padding:2px 6px;font-size:13px}
+  footer{margin-top:22px;font-size:12.5px;color:var(--ink3);line-height:1.6}
+  .cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--blue);color:#fff;border-radius:14px;padding:18px 20px;margin-top:14px}
+  .cta b{font:800 18px "Inter Tight"}
+  .cta a{background:#fff;color:var(--blue);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}
+  @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 84px}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Foreclosure tracker</div>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="panel">
+    <h2>Loan balance by property type</h2>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="panel">
+    <h2>The commercial list</h2>
+    <div class="filters" id="filters">
+      <input type="search" id="q" placeholder="Search lender, street, subdivision" aria-label="Search">
+    </div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr>
+        <th data-k="type">Type</th><th data-k="property">Property (as the notice describes it)</th><th data-k="lender" class="hide-sm">Lender</th>
+        <th data-k="principal" style="text-align:right">Original loan</th><th>Notice</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <p class="muted" id="count" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Run it for your county</h2>
+    <div class="how">
+      <div class="step"><b>1. Get the skill</b>Download <code>foreclosure-tracker</code> from the public GitHub repo and add it to Claude.</div>
+      <div class="step"><b>2. Name your county</b>"Build my foreclosure dashboard for Maricopa County, Arizona." It finds where your county posts notices and the next sale date.</div>
+      <div class="step"><b>3. Get this page</b>It reads every notice, drops the houses, and builds this dashboard for your market. Rerun it every month.</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><b>Want to see how I read a list like this?</b><br>We break down real deals every week in the Multifamily Investment Community.</div>
+    <a href="https://joinmfic.com/?utm_source=foreclosure-dashboard" target="_blank" rel="noopener">Join MIC</a>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+<script>
+const D = {"county": "Harris County, TX", "sale_label": "January 5, 2027", "total_notices": 1011, "source_name": "Harris County Clerk foreclosure notices", "source_url": "https://www.cclerk.hctx.net/applications/websearch/FRCL_R.aspx", "postings_through": "12/18/2026", "built": "Dec 18, 2026", "footnote": "Property types come from the notice text; where a notice doesn't state the use, the type is our read of the loan documents and parcel.", "rows": [{"doc_id": "FRCL-2026-9382", "type": "Multifamily", "property": "Riverside Terrace Sec 6 lots, Carson Court (SH 285) frontage, Houston", "address": "Loan amount is the maximum principal", "lender": "Citibank, N.A.", "principal": 15250000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NU66v2Qw+0raR5QrX5lz7/fvtV29Z6t7VcKEzTdHZir+YZEbYLz9LRwmnsS8z0YofYAV+OgKca6SRo0kCeUPKhyaB2eUHQvWiEo8rOCr/zfr"}, {"doc_id": "FRCL-2026-9221", "type": "Multifamily", "property": "Heather Apartments plat (replat), Swisher Survey, Shadowdale Dr, Houston (11.786 ac)", "address": "", "lender": "U.S. Bank Trust Co. as trustee, CSFB Multifamily Pass-Through Certs 2022-KF135", "principal": 29628000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NS3bRzpsleMPc8VGgBZ/oyEu2c/l5f1sRKLHa5lZInKKW+kl9Nw32o8ZNbMGBNnJL+wrL5pMwLGBpl/j85yssMkwGYIfvYwjdOMFcBE5UX+l"}, {"doc_id": "FRCL-2026-9169", "type": "Multifamily", "property": "Unrestricted Reserves B, Meadow Chase Sec 1 and Sec 2, Houston (HCAD 114-374-002-0001)", "address": "", "lender": "Citibank, N.A. as trustee, JPM Multifamily Pass-Through Certs 2023-K161 (KeyBank servicer)", "principal": 21739000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NS3bRzpsleMPc8VGgBZ/oyE8BcqlNxY/E7ZH1Qr7NeFddZJ9M/KfuHo+6/VaXIO5UBl9HHXuNDKR/szUI43T+cREXE7Cy7D+KX6CHTY6ncu7"}, {"doc_id": "FRCL-2026-9253", "type": "Multifamily", "property": "535 West NASA Parkway, Webster, TX 77598", "address": "", "lender": "Citibank, N.A. as trustee, JPM Multifamily Pass-Through Certs 2021-KF120 (CWCapital special servicer)", "principal": 19050000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NdAWuPvXDtN7lMa/KsKDnT2HRMFcN5/HiP0zAyMlBp1ncWrjh1esg5r7FJ9Tf4ztVC3iwFcG2cLadX6q6XkpsovIO5xxj9s++FStnRnxnFg+"}, {"doc_id": "FRCL-2026-9168", "type": "Multifamily", "property": "7.637 acres, out of Reserve A, Greenwood Forest Sec 1, Houston", "address": "Loan amount is the maximum principal", "lender": "Citibank, N.A. as trustee, Credit Suisse Multifamily Pass-Through Certs 2022-KF143 (CWCapital servicer)", "principal": 17083000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NS3bRzpsleMPc8VGgBZ/oyGXHjT432P9rCHvH7krCi6nmjrmJlfZQunKk1Ir2I0Zq6ee2LtEUE/jXJYKKYsF5VYEaMVYDkT+jM4uhutEFac3"}, {"doc_id": "FRCL-2026-9305", "type": "Commercial: Other", "property": "6913 and 6917 Cullen St, Houston, TX 77021 (Grand Park Annex lots 3-5)", "address": "", "lender": "DWWII Properties, LLC", "principal": 1025000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NUNXeLVZTKlhHSbKofnpRC4V0WZBukt8SAKSYDkIr15UUq7lEcq1pGY7q/j83r2Efo/Wle6vhT43mqH9+tukt7/2fboKyjjtsShP+j0d4yZv"}, {"doc_id": "FRCL-2026-9404", "type": "Commercial: Other", "property": "Tract in World/Houston SE area, 0.4261 ac, Harris County (no street address)", "address": "", "lender": "Wallis Bank (SBA loan)", "principal": 2670000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NS3bRzpsleMPc8VGgBZ/oyFl88wzt3m72r6xMIC32ThBfvae5E6Pns+vEJzrEaXeM/KXznyCE3LQAQ/oacdIlAv3+5UcQqvov81SQeT4jaJG"}, {"doc_id": "FRCL-2026-9302", "type": "Commercial: Hotel", "property": "Unrestricted Reserve A, Block 1, Holiday Inn Express North Main subdivision, Harris County", "address": "", "lender": "Moody National Bank", "principal": 1240000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NUNXeLVZTKlhHSbKofnpRC7OC8hF3B6nDsulMAfmSeSGOyVz86iM13eI/cOihFy3OdugnjOYor45lt21oonsJ55oyR4HndWHarj5B1VF48wm"}, {"doc_id": "FRCL-2026-9434", "type": "Multifamily", "property": "9.955-acre Unrestricted Reserve A, Crescent at Parkway Partial Replat 1, Eldridge Pkwy, Houston 77077", "address": "Loan amount is the maximum principal", "lender": "VMC Master Finance 3 LLC (Trimont servicer)", "principal": 57000000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NRbb3dLfhmnv+/mMUjflSYGYA1isYQxYfbaNRh9zzOw23CUvCE/p7dIa/Ob2FWyHNP/jYLdk9E9r2c4YypBRgH5ELI0LBwBEP8UPnI50cV5w"}, {"doc_id": "FRCL-2026-9027", "type": "Commercial: Office", "property": "1900 West Loop South, Houston, TX 77027", "address": "", "lender": "Bank of America, N.A.", "principal": 40400000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NUPh6VxC/Ml5arspk+9RyI/yXdAsG7QG47h9yIXdkAU6HRilBMilxZWPmCe9eOV4X/jEKjjssqPDyegJXF54dXe9yQprDkXHkttIWVLBqfIL"}, {"doc_id": "FRCL-2026-9098", "type": "Commercial: Other", "property": "3722 Pinemont Drive, Houston, TX 77018", "address": "", "lender": "Zions Bancorporation dba Amegy Bank", "principal": 3192000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NXW7+UCmLW1nhGEPTIdxiNELoO35BSzaI/9ICuttsxIzP8z3aZExdBac33A4e01KF/PiLkXX/WzA/3RMEkGrknbegQi2IrxWPmFkIbdYX66G"}, {"doc_id": "FRCL-2026-9396", "type": "Commercial: Other", "property": "3.748-acre tract, William Scott Lower League, Harris County (no street address)", "address": "", "lender": "Texas Advantage Community Bank, N.A.", "principal": 2840000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NdRpQgMQd0Nsa06X5vPrNVQIsqx8eMHEHSFbiMPgz05bQBVeXobmSpHkdzkXJnKJ67EiI+cDVKLObAd/8Csb1vwdrtNsHikVXvUGbzPHASE5"}, {"doc_id": "FRCL-2026-9397", "type": "Commercial: Other", "property": "1.1478-acre tract, Restricted Reserve A, Smithstone Plaza (FM 529 area)", "address": "", "lender": "Texas Advantage Community Bank, N.A.", "principal": 5000000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NdRpQgMQd0Nsa06X5vPrNVR72LPjizVeUXWIlXxyGJzCp9o4bvfbnY1JWbzXxI4owEXJfUwHz8TpK+LOWhrtKcTesKi4bMl4BtUrhKDBcE5x"}, {"doc_id": "FRCL-2026-8972", "type": "Commercial: Other", "property": "7903 S. Loop E, Houston, TX 77012 (0.804 ac)", "address": "", "lender": "Lakeland West Capital 51, LLC (assignee of Texas Dow Employees CU)", "principal": 4042005.8, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NUNXeLVZTKlhHSbKofnpRC7pFbXTBBhbsaFpZGal3Hg0w8ErEkeb4XKUwwcWh2cqsrbIaFJgn0UoNISPCIZYyeth/OaitNRpTr/zuC5N9WUy"}, {"doc_id": "FRCL-2026-9315", "type": "Commercial: Other", "property": "1905 Crawford Street, Houston, TX 77002 (Unrestricted Reserve A, Saint Joseph Cup Property)", "address": "", "lender": "Crown Capital Income Fund, LP", "principal": 3000000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NUNXeLVZTKlhHSbKofnpRC6t/chagUq4oNYAOEUPC9BOAP43w3LbRt+PuLUPqZXfNDeL0Jgt5lqVUc8GVAKxvr+68bLswlH27xazDpxtW4zL"}, {"doc_id": "FRCL-2026-8694", "type": "Commercial: Other", "property": "1621 Collingsworth Street, Houston, TX 77009", "address": "", "lender": "Four Masheyaee LLC and Houston Masheyaee LLC", "principal": 2150000, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NdRpQgMQd0Nsa06X5vPrNVR+wKOvMBla5ycfFZBgPMj7OeQ3PlaqFccL2Hw0Jcvqng/UVlCZo/758DokpQ/Q8qmIv6tCSnVdyHswJ6PVH6p6"}, {"doc_id": "FRCL-2026-9433", "type": "Commercial: Other", "property": "Metes-and-bounds tract at Lockwood Drive, Harris County", "address": "", "lender": "Enterprise Bank & Trust", "principal": null, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NdRpQgMQd0Nsa06X5vPrNVT+sxAv3+JJ4te3AKU5pmMlQaXGPHoRf7DA/6yOqsHRLZorpULLApa20+rQPzrcn+b1OTFggOM48MsYVDeEXt8H"}, {"doc_id": "FRCL-2026-9504", "type": "Commercial: Other", "property": "Tracts I and II (about 11.5 acres), Sarah McFerron Survey, Spring-Cypress Road area", "address": "", "lender": "First National Bank Texas", "principal": null, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NS3bRzpsleMPc8VGgBZ/oyHw6hrvsws9LXBBl2VzfPUNXveXQKkykImTwQweI6KnAmlgKDkexoKY4b4EefmGUuh6ZSkB2ZZMLgvFfXYAZC3r"}, {"doc_id": "FRCL-2026-9505", "type": "Commercial: Other", "property": "See Exhibit A (not captured in first pages)", "address": "", "lender": "MidFirst Bank (successor to Amerant Bank)", "principal": null, "pdf_url": "https://www.cclerk.hctx.net/Applications/WebSearch/ViewECdocs.aspx?ID=bWXqGXasMeuE7YZXR3B2NXW7+UCmLW1nhGEPTIdxiNENxFTKu/7NdiLvYwc2US1/qYZTmJW5MFdzj+e0vjM4k2tZ6BdXueJZwNkmp+QvwEjYa295Hv+BKj8ICny9rtFy"}]};
+const $ = s => document.querySelector(s);
+const fmt = n => n==null ? "Not stated" : n>=1e6 ? "$"+(n/1e6).toFixed(n>=1e7?1:2).replace(/\.0+$/,"")+"M" : "$"+Math.round(n/1e3)+"K";
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rows = D.rows;
+$("#title").textContent = `${D.county}: ${D.sale_label}`;
+$("#sub").textContent = `Every foreclosure notice posted for the ${D.sale_label} sale, with the houses filtered out.`;
+$("#stamp").innerHTML = `Source: <a href="${esc(D.source_url)}" target="_blank" rel="noopener">${esc(D.source_name)}</a><br>Postings through ${esc(D.postings_through)} · Built ${esc(D.built)}`;
+const isMF = r => r.type==="Multifamily";
+const total = rows.reduce((a,r)=>a+(r.principal||0),0);
+const mf = rows.filter(isMF);
+$("#tiles").innerHTML = [
+  ["Notices posted", D.total_notices.toLocaleString(), "All property types"],
+  ["Commercial and apartment loans", rows.length, `${(100*rows.length/D.total_notices).toFixed(1)}% of the list`],
+  ["Apartment loans", mf.length, fmt(mf.reduce((a,r)=>a+(r.principal||0),0))+" original balance"],
+  ["Total loan balance", fmt(total), "Original principal, where the notice states it"],
+].map((t,i)=>`<div class="tile${i===1?" hero":""}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="n">${t[2]}</div></div>`).join("");
+const byType = {}; rows.forEach(r=>{byType[r.type]=(byType[r.type]||0)+(r.principal||0)});
+const types = Object.entries(byType).sort((a,b)=>b[1]-a[1]); const max = Math.max(...types.map(t=>t[1]),1);
+$("#bars").innerHTML = types.map(([t,v])=>`<div class="bar" title="${esc(t)}: ${fmt(v)}"><div>${esc(t)}</div><div class="track"><div class="fill" style="width:${Math.max(1,100*v/max)}%;background:${t==="Multifamily"?"var(--mf)":"var(--com)"}"></div></div><div class="amt">${fmt(v)}</div></div>`).join("");
+let filt = "All", sortK = "principal", dir = -1;
+const chipTypes = ["All", ...new Set(rows.map(r=>r.type))];
+$("#filters").insertAdjacentHTML("afterbegin", chipTypes.map(t=>`<button class="chip" aria-pressed="${t==="All"}" data-t="${esc(t)}">${esc(t)}</button>`).join(""));
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filt=b.dataset.t;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;dir = sortK===k?-dir:(k==="principal"?-1:1);sortK=k;draw()});
+$("#q").oninput = draw;
+function draw(){
+  const q = $("#q").value.toLowerCase();
+  const list = rows.filter(r=>(filt==="All"||r.type===filt) && (!q || [r.property,r.lender,r.address].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>{const x=a[sortK]??"",y=b[sortK]??"";return (x>y?1:x<y?-1:0)*dir});
+  $("#rows").innerHTML = list.map(r=>`<tr>
+    <td><span class="tag ${isMF(r)?"":"com"}">${esc(r.type)}</span></td>
+    <td><div>${esc(r.property)}</div><div class="muted">${esc(r.address)}</div></td>
+    <td class="hide-sm">${esc(r.lender)}</td>
+    <td class="num">${fmt(r.principal)}</td>
+    <td class="nw"><a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">${esc(r.doc_id)}</a></td></tr>`).join("");
+  $("#count").textContent = `${list.length} of ${rows.length} loans shown. Click a column to sort.`;
+}
+draw();
+$("#foot").innerHTML = `Education only. Not investment, legal or tax advice, and not an offer to buy or sell anything. Every row comes from a public notice filed with the county; borrower names are left off. A posted notice does not mean the sale will happen: many are postponed, settled or withdrawn before sale day. Check the notice itself before you rely on any number. ${esc(D.footnote||"")}<br>Built with the free foreclosure-tracker skill by Ben Cohen.`;
+</script>
+</body>
+</html>
